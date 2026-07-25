@@ -7,10 +7,8 @@ export function mountExperienceGate(
   container: HTMLElement,
   analyzer: BrowserAudioAnalyzer,
 ): void {
-  const usesMobileFlow = isMobileExperience();
   const gate = document.createElement('section');
   gate.className = 'experience-gate';
-  gate.classList.toggle('experience-gate--mobile', usesMobileFlow);
   gate.innerHTML = `
     <div class="experience-panel">
       <img class="experience-logo" src="${LOGO_URL}" alt="DennieZorg">
@@ -24,30 +22,19 @@ export function mountExperienceGate(
         <strong>Desktop or laptop recommended</strong>
         <span>
           For the full experience, use headphones and Chrome or Edge.
-          Phones and tablets get a one-tap browser flow.
-        </span>
-      </div>
-      <div class="experience-mobile-note" role="note">
-        <strong>Share audio and go</strong>
-        <span>
-          Tap Start, choose your screen and include audio. The microphone
-          stays off.
+          Phones and tablets can still play a local music file.
         </span>
       </div>
       <div class="source-options" role="group" aria-label="Choose an audio source">
-        <button class="source-option source-option--mobile-start" type="button" data-source="mobile-start">
-          <span>Start</span>
-          <small>Share device audio · microphone stays off</small>
-        </button>
-        <button class="source-option source-option--file source-option--primary" type="button" data-source="file">
+        <button class="source-option source-option--primary" type="button" data-source="file">
           <span>Play a music file</span>
           <small>Most reliable · MP3, WAV, FLAC and more</small>
         </button>
-        <button class="source-option source-option--input" type="button" data-source="input">
+        <button class="source-option" type="button" data-source="input">
           <span>Microphone or line-in</span>
           <small>Speakers, instruments, mixers and audio interfaces</small>
         </button>
-        <button class="source-option source-option--shared" type="button" data-source="shared">
+        <button class="source-option" type="button" data-source="shared">
           <span>Share computer audio</span>
           <small>Desktop Chrome/Edge · enable “Share audio”</small>
         </button>
@@ -136,25 +123,6 @@ export function mountExperienceGate(
     }
   };
 
-  const startMobileAudio = async (): Promise<string> => {
-    if (typeof navigator.mediaDevices?.getDisplayMedia !== 'function') {
-      throw new Error(
-        'This browser cannot share device audio. The microphone remains off.',
-      );
-    }
-
-    return analyzer.useSharedAudio();
-  };
-
-  gate.querySelector('[data-source="mobile-start"]')?.addEventListener(
-    'click',
-    () => {
-      void activate(
-        'Share your screen and include audio…',
-        startMobileAudio,
-      );
-    },
-  );
   gate.querySelector('[data-source="file"]')?.addEventListener('click', () => {
     fileInput.click();
   });
@@ -205,26 +173,6 @@ export function mountExperienceGate(
   });
 
   container.append(gate);
-}
-
-function isMobileExperience(): boolean {
-  const userAgentIdentifiesMobile = /Android|iPhone|iPad|iPod/i.test(
-    navigator.userAgent,
-  );
-  const iPadUsingDesktopIdentity =
-    navigator.maxTouchPoints > 1
-    && /Mac/i.test(navigator.platform);
-  const compactTouchDevice = window.matchMedia(
-    '(pointer: coarse) and (max-width: 900px)',
-  ).matches;
-  const forcedMobilePreview = new URLSearchParams(
-    window.location.search,
-  ).has('mobile-preview');
-
-  return userAgentIdentifiesMobile
-    || iPadUsingDesktopIdentity
-    || compactTouchDevice
-    || forcedMobilePreview;
 }
 
 function showSourceBadge(
