@@ -30,14 +30,14 @@ export function mountExperienceGate(
       <div class="experience-mobile-note" role="note">
         <strong>Share audio and go</strong>
         <span>
-          Tap Start, choose your screen and include audio. The microphone
-          stays off.
+          Tap Start. If your phone asks what to share, choose your screen and
+          include audio.
         </span>
       </div>
       <div class="source-options" role="group" aria-label="Choose an audio source">
         <button class="source-option source-option--mobile-start" type="button" data-source="mobile-start">
           <span>Start</span>
-          <small>Share device audio · microphone stays off</small>
+          <small>Share all audio and enter OpenTripper</small>
         </button>
         <button class="source-option source-option--file source-option--primary" type="button" data-source="file">
           <span>Play a music file</span>
@@ -137,13 +137,17 @@ export function mountExperienceGate(
   };
 
   const startMobileAudio = async (): Promise<string> => {
-    if (typeof navigator.mediaDevices?.getDisplayMedia !== 'function') {
-      throw new Error(
-        'This browser cannot share device audio. The microphone remains off.',
-      );
+    if (typeof navigator.mediaDevices?.getDisplayMedia === 'function') {
+      try {
+        return await analyzer.useSharedAudio();
+      } catch (error) {
+        if (isAudioShareCancellation(error)) {
+          throw error;
+        }
+      }
     }
 
-    return analyzer.useSharedAudio();
+    return analyzer.useAudioInput();
   };
 
   gate.querySelector('[data-source="mobile-start"]')?.addEventListener(
@@ -205,6 +209,11 @@ export function mountExperienceGate(
   });
 
   container.append(gate);
+}
+
+function isAudioShareCancellation(error: unknown): boolean {
+  return error instanceof DOMException
+    && (error.name === 'NotAllowedError' || error.name === 'AbortError');
 }
 
 function isMobileExperience(): boolean {
