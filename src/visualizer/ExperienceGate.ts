@@ -15,9 +15,16 @@ export function mountExperienceGate(
       <p class="experience-kicker">OPEN TRIPPER</p>
       <h1>Let your music open the world.</h1>
       <p class="experience-intro">
-        Choose an audio source. Analysis and rendering happen locally on this
+        Choose an audio source. Everything is analysed and rendered on this
         device; your audio is never uploaded.
       </p>
+      <div class="experience-desktop-note" role="note">
+        <strong>Desktop or laptop recommended</strong>
+        <span>
+          For the full experience, use headphones and Chrome or Edge.
+          Phones and tablets can still play a local music file.
+        </span>
+      </div>
       <div class="source-options" role="group" aria-label="Choose an audio source">
         <button class="source-option source-option--primary" type="button" data-source="file">
           <span>Play a music file</span>

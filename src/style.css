@@ -94,10 +94,32 @@ canvas {
 
 .experience-intro {
   max-width: 33rem;
-  margin: 1.15rem 0 1.5rem;
+  margin: 1.15rem 0 1rem;
   color: #c9c1d1;
   font-size: 0.96rem;
   line-height: 1.55;
+}
+
+.experience-desktop-note {
+  display: grid;
+  gap: 0.24rem;
+  margin: 0 0 1.35rem;
+  padding: 0.12rem 0 0.12rem 0.85rem;
+  border-left: 3px solid rgba(139, 199, 173, 0.72);
+}
+
+.experience-desktop-note strong {
+  color: #b9decf;
+  font-size: 0.76rem;
+  font-weight: 760;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.experience-desktop-note span {
+  color: #a9a0b2;
+  font-size: 0.76rem;
+  line-height: 1.45;
 }
 
 .source-options {
