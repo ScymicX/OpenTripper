@@ -1,0 +1,22 @@
+{
+  "name": "open-tripper-visualizer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "audio": "dotnet run --project audio-host/OpenTripper.AudioHost.csproj",
+    "start": "npm run build && dotnet run --project audio-host/OpenTripper.AudioHost.csproj",
+    "build": "tsc && vite build",
+    "build:audio": "dotnet build audio-host/OpenTripper.AudioHost.csproj",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.184.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16"
+  }
+}
