@@ -122,32 +122,6 @@ canvas {
   line-height: 1.45;
 }
 
-.experience-mobile-note,
-.source-option--mobile-start {
-  display: none;
-}
-
-.experience-mobile-note {
-  gap: 0.3rem;
-  margin: 0 0 1.25rem;
-  padding: 0.12rem 0 0.12rem 0.85rem;
-  border-left: 3px solid rgb(239 152 220 / 72%);
-}
-
-.experience-mobile-note strong {
-  color: #f0b7e3;
-  font-size: 0.78rem;
-  font-weight: 760;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.experience-mobile-note span {
-  color: #c9c1d1;
-  font-size: 0.8rem;
-  line-height: 1.48;
-}
-
 .source-options {
   display: grid;
   gap: 0.7rem;
@@ -194,27 +168,6 @@ canvas {
 .source-option:disabled {
   cursor: wait;
   opacity: 0.42;
-}
-
-.experience-gate:not(.experience-gate--mobile) .source-option--mobile-start {
-  display: none;
-}
-
-.experience-gate--mobile .experience-desktop-note,
-.experience-gate--mobile .source-option--file,
-.experience-gate--mobile .source-option--input,
-.experience-gate--mobile .source-option--shared {
-  display: none;
-}
-
-.experience-gate--mobile .experience-mobile-note {
-  display: grid;
-}
-
-.experience-gate--mobile .source-option--mobile-start {
-  display: grid;
-  border-color: rgb(139 199 173 / 42%);
-  background: linear-gradient(110deg, rgb(72 143 117 / 23%), rgb(126 59 157 / 11%));
 }
 
 .experience-status {
@@ -359,31 +312,6 @@ canvas {
 }
 
 @media (max-width: 520px) {
-  .experience-gate--mobile {
-    padding: 0.75rem;
-  }
-
-  .experience-gate--mobile .experience-panel {
-    max-height: calc(100dvh - 1.5rem);
-    overflow-y: auto;
-    padding: 1.2rem;
-    border-radius: 1.2rem;
-  }
-
-  .experience-gate--mobile .experience-logo {
-    width: min(11rem, 54%);
-    margin-bottom: 1.15rem;
-  }
-
-  .experience-gate--mobile .experience-panel h1 {
-    font-size: clamp(1.9rem, 10vw, 2.65rem);
-  }
-
-  .experience-gate--mobile .experience-intro {
-    margin-top: 0.9rem;
-    font-size: 0.88rem;
-  }
-
   .experience-footer {
     align-items: flex-start;
     flex-direction: column;
